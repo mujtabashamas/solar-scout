@@ -17,75 +17,75 @@ interface CallTrendsChartProps {
 
 export function CallTrendsChart({ className }: CallTrendsChartProps) {
   return (
-    <div className={cn("rounded-lg border border-border bg-card p-6", className)}>
-      <div className="mb-6">
-        <h3 className="font-semibold text-foreground">Call Trends</h3>
-        <p className="text-sm text-muted-foreground">Weekly overview of AI calls and bookings</p>
+    <div className={cn("rounded-lg border border-border bg-card p-5", className)}>
+      <div className="mb-4">
+        <h3 className="font-medium text-foreground">Call Trends</h3>
+        <p className="text-sm text-muted-foreground">This week's activity</p>
       </div>
-      <div className="h-[300px]">
+      <div className="h-[280px]">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
             <defs>
               <linearGradient id="colorCalls" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="hsl(199, 89%, 48%)" stopOpacity={0.3}/>
-                <stop offset="95%" stopColor="hsl(199, 89%, 48%)" stopOpacity={0}/>
+                <stop offset="5%" stopColor="hsl(221, 83%, 53%)" stopOpacity={0.2}/>
+                <stop offset="95%" stopColor="hsl(221, 83%, 53%)" stopOpacity={0}/>
               </linearGradient>
               <linearGradient id="colorBooked" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="hsl(142, 76%, 36%)" stopOpacity={0.3}/>
-                <stop offset="95%" stopColor="hsl(142, 76%, 36%)" stopOpacity={0}/>
+                <stop offset="5%" stopColor="hsl(142, 71%, 45%)" stopOpacity={0.2}/>
+                <stop offset="95%" stopColor="hsl(142, 71%, 45%)" stopOpacity={0}/>
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="hsl(217, 33%, 20%)" />
+            <CartesianGrid strokeDasharray="3 3" stroke="hsl(220, 13%, 91%)" className="dark:stroke-[hsl(220,14%,20%)]" />
             <XAxis 
               dataKey="name" 
-              stroke="hsl(215, 20%, 65%)" 
+              stroke="hsl(220, 9%, 46%)" 
               fontSize={12}
               tickLine={false}
               axisLine={false}
             />
             <YAxis 
-              stroke="hsl(215, 20%, 65%)" 
+              stroke="hsl(220, 9%, 46%)" 
               fontSize={12}
               tickLine={false}
               axisLine={false}
             />
             <Tooltip 
               contentStyle={{ 
-                backgroundColor: 'hsl(222, 47%, 13%)',
-                border: '1px solid hsl(217, 33%, 20%)',
-                borderRadius: '8px',
-                color: 'hsl(210, 40%, 98%)'
+                backgroundColor: 'hsl(var(--card))',
+                border: '1px solid hsl(var(--border))',
+                borderRadius: '6px',
+                color: 'hsl(var(--foreground))'
               }}
             />
             <Area 
               type="monotone" 
               dataKey="calls" 
-              stroke="hsl(199, 89%, 48%)" 
+              stroke="hsl(221, 83%, 53%)" 
               fillOpacity={1} 
               fill="url(#colorCalls)"
               strokeWidth={2}
-              name="Total Calls"
+              name="Calls"
             />
             <Area 
               type="monotone" 
               dataKey="booked" 
-              stroke="hsl(142, 76%, 36%)" 
+              stroke="hsl(142, 71%, 45%)" 
               fillOpacity={1} 
               fill="url(#colorBooked)"
               strokeWidth={2}
-              name="Appointments Booked"
+              name="Booked"
             />
           </AreaChart>
         </ResponsiveContainer>
       </div>
-      <div className="mt-4 flex items-center justify-center gap-6">
+      <div className="mt-3 flex items-center justify-center gap-6">
         <div className="flex items-center gap-2">
-          <div className="h-3 w-3 rounded-full bg-primary" />
-          <span className="text-sm text-muted-foreground">Total Calls</span>
+          <div className="h-2.5 w-2.5 rounded-full bg-primary" />
+          <span className="text-xs text-muted-foreground">Calls</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="h-3 w-3 rounded-full bg-status-success" />
-          <span className="text-sm text-muted-foreground">Appointments Booked</span>
+          <div className="h-2.5 w-2.5 rounded-full bg-status-success" />
+          <span className="text-xs text-muted-foreground">Booked</span>
         </div>
       </div>
     </div>
